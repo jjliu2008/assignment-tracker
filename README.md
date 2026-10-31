@@ -21,6 +21,7 @@ The MVP is complete when a student can add assignments for multiple classes, clo
 
 ## Project planning
 
+- [Design doc: MVP and tech stack](docs/design-doc.md)
 - [Eisenhower Matrix (Markdown)](docs/eisenhower-matrix.md)
 - [Eisenhower Matrix (PDF for submission)](docs/eisenhower-matrix.pdf)
 

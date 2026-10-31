@@ -30,7 +30,7 @@ The MVP will use the Java standard library. No external Java libraries are requi
 | `javac` and `java` | Compile and run the application from the terminal. These commands come with the JDK. |
 | Git and GitHub | Track changes and store the source code and project documentation. |
 
-A terminal and a text editor or Java IDE are enough for development. The MVP does not require Maven or Gradle because it has no external dependencies. The repository's existing Python PDF exporter is a documentation utility, separate from the Java application; it requires ReportLab only when regenerating the matrix PDF.
+A terminal and a text editor or Java IDE are enough for development. The MVP does not require Maven or Gradle because it has no external dependencies.
 
 ### Data storage
 

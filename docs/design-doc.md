@@ -65,3 +65,21 @@ There are no external APIs, course-platform connections, web scraping, accounts,
 - `Main`: displays the menu and handles terminal input and messages.
 
 The first version will run locally for one user. It will be checked by adding assignments from different classes, verifying deadline order, marking an assignment as completed, and restarting the program to confirm that both assignments and completion status persist.
+
+## 2.3: Chunked Build Plan
+
+Each milestone builds on the previous one and corresponds to one meaningful Git commit. The repository and planning documents are already set up; the remaining setup work is preparing the Java application.
+
+1. **Set up the Java environment and starter program.** Create the source directory and a `Main` class that prints a welcome message. Document the compile and run commands. **Check:** compile with `javac` and run with `java` to see the message.
+
+2. **Build the command line menu.** Add a repeating menu with options to add assignments, view upcoming work, mark work completed, and exit. Leave the assignment actions as placeholders for now. **Check:** each choice reaches its placeholder, invalid choices return to the menu, and exit closes the program.
+
+3. **Add assignments in memory.** Create the `Assignment` and `AssignmentTracker` classes. Connect the add option to prompts for title, class, and due date; validate the input, assign a unique ID, and store the assignment in an `ArrayList`. **Check:** add assignments from two classes and confirm that blank fields and impossible dates are rejected without crashing.
+
+4. **Display upcoming assignments in deadline order.** Connect the view option to a list showing each incomplete assignment's ID, title, class, and due date, sorted with the earliest deadline first. Include a message for an empty list. **Check:** enter assignments out of order and confirm that the displayed deadlines are sorted correctly.
+
+5. **Mark assignments as completed.** Let the user select an assignment by ID and update its completion status. Keep the record in memory while excluding it from upcoming work. **Check:** complete one assignment and confirm that the others remain visible; an unknown ID produces a helpful message.
+
+6. **Save and restore assignment data.** Create `AssignmentStorage` using `Properties`, `Files`, and `Path`. Load `data/assignments.properties` at startup and save after additions and completion changes. Handle a missing file as an empty list, report save failures, and stop before overwriting an unreadable or invalid existing file. **Check:** restart after adding and completing assignments, confirm that data and status persist, verify that new IDs remain unique, and try missing and invalid save files.
+
+7. **Verify the complete MVP and finish usage documentation.** Run the full workflow from a fresh data directory: add assignments from multiple classes, view deadlines, restart, complete work, and restart again. Check empty lists and invalid input. Fix any issues found and update the README with prerequisites, commands, menu usage, and the save-file location. **Check:** follow the README from a fresh checkout and complete the workflow successfully.

@@ -12,13 +12,13 @@ I will build a Java command line assignment tracker that lets users add assignme
 
 ## Current progress
 
-Milestone 1 of the [chunked build plan](docs/design-doc.md#23-chunked-build-plan) is complete: the starter program compiles and prints a welcome message. The menu, assignment tracking, and file storage are planned and are not implemented yet.
+Milestones 1 and 2 of the [chunked build plan](docs/design-doc.md#23-chunked-build-plan) are complete: the program compiles, prints a welcome message, and displays a repeating interactive menu. Assignment actions currently display placeholders; assignment tracking and file storage are planned and are not implemented yet.
 
 ## How It Works
 
-The current program starts in `Main.main`, prints a welcome message to the terminal, and exits. It does not request input or create a data file.
+The current program starts in `Main.main`, prints a welcome message, and reads menu choices with `Scanner`. Options 1 through 3 display a message about their upcoming milestone and return to the menu. Invalid choices show an error and let the user try again. Option 4 or the end of terminal input exits cleanly. No data file is created yet.
 
-![Current starter program: terminal runs Main, which prints a welcome message and exits](docs/system-diagram.svg)
+![Current program: Main displays the menu and reads terminal input, repeats after actions or invalid choices, and exits on option 4 or end of input](docs/system-diagram.svg)
 
 The planned structure has `Main` handling input, `AssignmentTracker` managing assignments, and `AssignmentStorage` saving and loading records. The diagram will be updated as those components are built.
 
@@ -59,21 +59,34 @@ java -cp out Main
 
 ### Example run
 
-Input: run `java -cp out Main`; no interactive input is needed yet.
+Run `java -cp out Main`. Enter `1` to try the add-assignment placeholder, then `4` to exit. The numbers after each prompt below are user input.
 
 Output:
 
 ```text
 Welcome to Assignment Tracker!
 Keep track of assignments and see what is due next.
-Setup is complete. The interactive menu is the next milestone.
+
+1. Add assignment
+2. View upcoming assignments
+3. Mark assignment completed
+4. Exit
+Choose an option (1-4): 1
+Adding assignments is coming in milestone 3.
+
+1. Add assignment
+2. View upcoming assignments
+3. Mark assignment completed
+4. Exit
+Choose an option (1-4): 4
+Goodbye!
 ```
 
 ## Roadmap
 
 - [x] Complete the project proposal, Eisenhower Matrix, tech stack, and chunked build plan.
 - [x] 1. Set up Java and verify the starter program.
-- [ ] 2. Build the repeating command line menu and validate menu choices.
+- [x] 2. Build the repeating command line menu and validate menu choices.
 - [ ] 3. Add assignments in memory with title, class, date validation, and unique IDs.
 - [ ] 4. Display incomplete assignments in deadline order.
 - [ ] 5. Mark assignments as completed by ID.
@@ -84,7 +97,7 @@ Setup is complete. The interactive menu is the next milestone.
 
 ## Demo
 
-Video walkthrough: pending. The starter output is shown above; add the video link when the working project is ready.
+Video walkthrough: pending. The current menu output is shown above; add the video link when the working project is ready.
 
 ## Version 1.0: Minimum Viable Product
 
@@ -101,4 +114,4 @@ The MVP is complete when a student can add assignments for multiple classes, clo
 - [Eisenhower Matrix (Markdown)](docs/eisenhower-matrix.md)
 - [Eisenhower Matrix (PDF for submission)](docs/eisenhower-matrix.pdf)
 
-The matrix includes the MVP, future improvements, work delegated to libraries, and features cut from scope. Implementation has started with the Java starter program.
+The matrix includes the MVP, future improvements, work delegated to libraries, and features cut from scope. Implementation currently includes the Java starter program and interactive menu.

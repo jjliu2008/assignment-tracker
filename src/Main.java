@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -22,7 +23,7 @@ public class Main {
             String choice = input.nextLine().trim();
             switch (choice) {
                 case "1" -> addAssignment(input, tracker);
-                case "2" -> System.out.println("Viewing upcoming assignments is coming in milestone 4.");
+                case "2" -> showAssignments(tracker.upcoming(), "No upcoming assignments.");
                 case "3" -> System.out.println("Marking assignments completed is coming in milestone 5.");
                 case "4" -> {
                     System.out.println("Goodbye!");
@@ -68,6 +69,17 @@ public class Main {
             String value = input.nextLine().trim();
             if (!value.isEmpty()) return value;
             System.out.println("This field cannot be blank.");
+        }
+    }
+
+    private static void showAssignments(List<Assignment> assignments, String emptyMessage) {
+        if (assignments.isEmpty()) {
+            System.out.println(emptyMessage);
+            return;
+        }
+        for (Assignment assignment : assignments) {
+            System.out.printf("#%d | %s | %s | %s%n", assignment.id(), assignment.dueDate(),
+                    assignment.className(), assignment.title());
         }
     }
 

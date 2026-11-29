@@ -12,7 +12,7 @@ I will build a Java command line assignment tracker that lets users add assignme
 
 ## Current progress
 
-Milestones 1 through 3 are complete. Add assignments with a title, class, and valid due date; each receives a unique ID. Assignments currently exist only in memory and are lost on exit. Viewing and completion remain placeholders.
+Milestones 1 through 4 are complete. Add assignments and view upcoming work in deadline order (ties use assignment ID). Assignments currently exist only in memory and are lost on exit. Completion remains a placeholder.
 
 ## How It Works
 
@@ -88,7 +88,7 @@ Goodbye!
 - [x] 1. Set up Java and verify the starter program.
 - [x] 2. Build the repeating command line menu and validate menu choices.
 - [x] 3. Add assignments in memory with title, class, date validation, and unique IDs.
-- [ ] 4. Display incomplete assignments in deadline order.
+- [x] 4. Display incomplete assignments in deadline order.
 - [ ] 5. Mark assignments as completed by ID.
 - [ ] 6. Save and restore assignments using a local properties file.
 - [ ] 7. Verify the full MVP workflow and finish usage documentation.

@@ -83,3 +83,11 @@ Each milestone builds on the previous one and corresponds to one meaningful Git 
 6. **Save and restore assignment data.** Create `AssignmentStorage` using `Properties`, `Files`, and `Path`. Load `data/assignments.properties` at startup and save after additions and completion changes. Handle a missing file as an empty list, report save failures, and stop before overwriting an unreadable or invalid existing file. **Check:** restart after adding and completing assignments, confirm that data and status persist, verify that new IDs remain unique, and try missing and invalid save files.
 
 7. **Verify the complete MVP and finish usage documentation.** Run the full workflow from a fresh data directory: add assignments from multiple classes, view deadlines, restart, complete work, and restart again. Check empty lists and invalid input. Fix any issues found and update the README with prerequisites, commands, menu usage, and the save-file location. **Check:** follow the README from a fresh checkout and complete the workflow successfully.
+
+## Implementation notes
+
+All seven MVP milestones are implemented. The source follows the four components above. Assignment is an immutable Java record; completion replaces the record while preserving its ID. Equal deadlines sort by ID. The CLI accepts an optional save-file path for separate datasets.
+
+Changes are applied to a candidate tracker and saved before the active tracker is replaced, so failed writes leave the requested change unapplied. Saves use UTF-8 and a temporary sibling file, with atomic replacement when supported. Loading validates record fields and rejects invalid existing files before the menu opens. Run one process per save file.
+
+The dependency-free tests/TrackerTests.java checks domain behavior, storage, and the complete CLI workflow using temporary files. See the README for commands.

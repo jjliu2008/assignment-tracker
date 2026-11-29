@@ -1,3 +1,5 @@
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -7,12 +9,25 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to Assignment Tracker!");
         System.out.println("Keep track of assignments and see what is due next.");
-        try (Scanner input = new Scanner(System.in)) {
-            runMenu(input, new AssignmentTracker());
+        if (args.length > 1) {
+            System.err.println("Usage: java -cp out Main [save-file]");
+            System.exit(1);
+        }
+        try {
+            Path path = Path.of(args.length == 1 ? args[0] : "data/assignments.properties");
+            AssignmentStorage storage = new AssignmentStorage(path);
+            AssignmentTracker tracker = new AssignmentTracker(storage.load());
+            try (Scanner input = new Scanner(System.in)) {
+                runMenu(input, tracker, storage);
+            }
+        } catch (IOException | IllegalArgumentException e) {
+            System.err.println("Could not load assignments: " + e.getMessage());
+            System.err.println("Startup stopped; the existing save file was not changed.");
+            System.exit(1);
         }
     }
 
-    private static void runMenu(Scanner input, AssignmentTracker tracker) {
+    private static void runMenu(Scanner input, AssignmentTracker tracker, AssignmentStorage storage) {
         while (true) {
             printMenu();
             if (!input.hasNextLine()) {
@@ -22,9 +37,9 @@ public class Main {
 
             String choice = input.nextLine().trim();
             switch (choice) {
-                case "1" -> addAssignment(input, tracker);
+                case "1" -> addAssignment(input, tracker, storage);
                 case "2" -> showAssignments(tracker.upcoming(), "No upcoming assignments.");
-                case "3" -> completeAssignment(input, tracker);
+                case "3" -> completeAssignment(input, tracker, storage);
                 case "4" -> {
                     System.out.println("Goodbye!");
                     return;
@@ -34,7 +49,7 @@ public class Main {
         }
     }
 
-    private static void addAssignment(Scanner input, AssignmentTracker tracker) {
+    private static void addAssignment(Scanner input, AssignmentTracker tracker, AssignmentStorage storage) {
         String title = readRequired(input, "Title: ");
         if (title == null) return;
         String className = readRequired(input, "Class: ");
@@ -47,7 +62,9 @@ public class Main {
                     throw new DateTimeParseException("Use YYYY-MM-DD", value, 0);
                 }
                 LocalDate dueDate = LocalDate.parse(value);
-                Assignment assignment = tracker.add(title, className, dueDate);
+                AssignmentTracker updated = new AssignmentTracker(tracker.all());
+                Assignment assignment = updated.add(title, className, dueDate);
+                if (!saveChange(tracker, updated, storage)) return;
                 System.out.println("Added assignment #" + assignment.id() + ": " + assignment.title());
                 return;
             } catch (DateTimeParseException e) {
@@ -72,17 +89,32 @@ public class Main {
         }
     }
 
-    private static void completeAssignment(Scanner input, AssignmentTracker tracker) {
+    private static void completeAssignment(Scanner input, AssignmentTracker tracker, AssignmentStorage storage) {
         String value = readRequired(input, "Assignment ID: ");
         if (value == null) return;
         try {
             int id = Integer.parseInt(value);
-            tracker.complete(id);
+            AssignmentTracker updated = new AssignmentTracker(tracker.all());
+            updated.complete(id);
+            if (!saveChange(tracker, updated, storage)) return;
             System.out.println("Completed assignment #" + id + ".");
         } catch (NumberFormatException e) {
             System.out.println("Enter a whole-number assignment ID.");
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        }
+    }
+
+    private static boolean saveChange(AssignmentTracker tracker, AssignmentTracker updated,
+                                      AssignmentStorage storage) {
+        try {
+            storage.save(updated.all());
+            tracker.replaceWith(updated);
+            return true;
+        } catch (IOException e) {
+            System.out.println("Could not save assignments: " + e.getMessage());
+            System.out.println("The change was not applied. Fix the save location and try again.");
+            return false;
         }
     }
 

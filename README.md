@@ -12,7 +12,7 @@ I will build a Java command line assignment tracker that lets users add assignme
 
 ## Current progress
 
-Milestones 1 through 5 are complete. Add assignments, view upcoming work in deadline order, and mark work completed by ID. Completed work is excluded from the upcoming list. Assignments currently exist only in memory and are lost on exit; persistence is next.
+Milestones 1 through 6 are complete. Add, list, and complete assignments with automatic local persistence. Missing save files start an empty tracker; invalid existing files stop startup without being overwritten. Failed saves leave the requested change unapplied.
 
 ## How It Works
 
@@ -90,7 +90,7 @@ Goodbye!
 - [x] 3. Add assignments in memory with title, class, date validation, and unique IDs.
 - [x] 4. Display incomplete assignments in deadline order.
 - [x] 5. Mark assignments as completed by ID.
-- [ ] 6. Save and restore assignments using a local properties file.
+- [x] 6. Save and restore assignments using a local properties file.
 - [ ] 7. Verify the full MVP workflow and finish usage documentation.
 - [ ] After the MVP: build completed-assignment history from the Schedule quadrant on a feature branch, verify it and the original MVP, then merge.
 - [ ] Record and link the video walkthrough and prepare the public repository for grading.

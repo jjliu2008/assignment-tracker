@@ -17,6 +17,7 @@ public class TrackerTests {
             testTracker();
             testStorage(temporary);
             testWorkflow(temporary);
+            testHistory(temporary);
             System.out.println("Passed " + checks + " checks.");
         } finally {
             try (var paths = Files.walk(temporary)) {
@@ -111,6 +112,31 @@ public class TrackerTests {
                 "1\nUnsaved\nCS\n2026-12-01\n2\n4\n");
         check(unsaved.code() == 0 && unsaved.output().contains("change was not applied")
                 && unsaved.output().contains("No upcoming assignments."), "Failed save rolls back in-memory add");
+    }
+
+    private static void testHistory(Path temporary) throws Exception {
+        AssignmentTracker tracker = new AssignmentTracker();
+        check(tracker.completed().isEmpty(), "New tracker has no completed history");
+        tracker.add("Later", "CS", LocalDate.of(2026, 12, 10));
+        tracker.add("Earlier", "Math", LocalDate.of(2026, 12, 1));
+        tracker.add("Still upcoming", "English", LocalDate.of(2026, 12, 2));
+        tracker.complete(1);
+        tracker.complete(2);
+        check(tracker.completed().stream().map(Assignment::id).toList().equals(List.of(2, 1)),
+                "History includes only completed work in due-date order");
+        check(tracker.upcoming().size() == 1 && tracker.upcoming().get(0).id() == 3,
+                "History does not change the upcoming list");
+        Path file = temporary.resolve("history/assignments.properties");
+        Result initial = run(file, "5\n1\nFinished\nCS\n2026-12-01\n1\nPending\nMath\n2026-12-02\n3\n1\n5\n2\n4\n");
+        check(initial.code() == 0 && initial.output().contains("No completed assignments."),
+                "CLI displays empty history");
+        check(initial.output().contains("#1 | 2026-12-01 | CS | Finished")
+                && initial.output().contains("#2 | 2026-12-02 | Math | Pending"),
+                "CLI displays completed history and upcoming work");
+        Result restored = run(file, "5\n4\n");
+        check(restored.code() == 0 && restored.output().contains("#1 | 2026-12-01 | CS | Finished")
+                && !restored.output().contains("#2 |"), "Completed history survives restart and excludes pending work");
+        check(new AssignmentStorage(file).load().size() == 2, "History viewing preserves all records");
     }
 
     private static Result run(Path file, String input) throws Exception {

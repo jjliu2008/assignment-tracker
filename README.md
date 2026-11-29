@@ -8,11 +8,11 @@ Assignments are spread across several classes, and checking every course page fo
 
 ## Current progress
 
-The seven MVP milestones are complete. Adding assignments, viewing upcoming work, completing assignments, and saving/loading data work end-to-end. Completed-assignment history is the next Schedule-quadrant feature.
+The seven MVP milestones are complete. Adding assignments, viewing upcoming work, completing assignments, and saving/loading data work end-to-end. Completed-assignment history is also implemented as the Schedule-quadrant feature.
 
 ## How It Works
 
-`Main` reads terminal input with `Scanner`. `AssignmentTracker` manages immutable `Assignment` records and sorts incomplete work by deadline, then by ID for equal dates. `AssignmentStorage` loads and saves records in a UTF-8 properties file.
+`Main` reads terminal input with `Scanner`. `AssignmentTracker` manages immutable `Assignment` records and sorts upcoming and completed views by deadline, then by ID for equal dates. `AssignmentStorage` loads and saves records in a UTF-8 properties file.
 
 ![Assignment Tracker system diagram](docs/system-diagram.svg)
 
@@ -69,6 +69,7 @@ Quote the path if it contains spaces. Relative paths are resolved from the curre
 | 2 | View incomplete assignments, earliest deadline first. |
 | 3 | Mark an assignment completed using the ID shown in the list. |
 | 4 | Exit. |
+| 5 | View completed assignments in deadline order. |
 
 Dates track calendar days without times or time zones. Past deadlines are accepted and remain visible until completed. Blank fields and invalid dates prompt again. Invalid menu choices, non-numeric IDs, unknown IDs, and already completed IDs display helpful messages. Ending input exits cleanly; an unfinished add does not create a record.
 
@@ -88,7 +89,7 @@ The program reports `Added assignment #1: Essay draft` and `Added assignment #2:
 #1 | 2026-12-10 | English 101 | Essay draft
 ```
 
-Choose option 3, enter `2`, and see `Completed assignment #2.`. Option 2 now shows only the essay. Exit with option 4 and restart with the same save path: the essay remains upcoming, and the lab remains completed. New IDs continue above the highest saved ID.
+Choose option 3, enter `2`, and see `Completed assignment #2.`. Option 2 now shows only the essay. Exit with option 4 and restart with the same save path: the essay remains upcoming, and the lab remains completed. Choose option 5 to see the completed lab separately. History uses the original due date, not a completion timestamp. New IDs continue above the highest saved ID.
 
 ## Data and errors
 
@@ -107,7 +108,7 @@ javac --release 17 -d out src/*.java tests/TrackerTests.java
 java -cp out TrackerTests
 ```
 
-The checks cover the full CLI workflow, deadline ordering and ties, input errors, restart persistence, Unicode/escaped fields, corrupt-file protection, and failed-save handling. Tests use temporary files and do not touch your assignment data. You should see `Passed 36 checks.`.
+The checks cover the full CLI workflow, deadline ordering and ties, input errors, restart persistence, Unicode/escaped fields, corrupt-file protection, failed-save handling, and completed-history behavior before and after restart. Tests use temporary files and do not touch your assignment data. You should see `Passed 43 checks.`.
 
 ## Roadmap
 
@@ -119,7 +120,7 @@ The checks cover the full CLI workflow, deadline ordering and ties, input errors
 - [x] 5. Mark assignments as completed by ID.
 - [x] 6. Save and restore assignments using a local properties file.
 - [x] 7. Verify the complete MVP workflow and finish usage documentation.
-- [ ] After the MVP: build completed-assignment history from the Schedule quadrant on a feature branch, verify it and the original MVP, then merge.
+- [x] After the MVP: build completed-assignment history from the Schedule quadrant on a feature branch, verify it and the original MVP, then merge.
 - [ ] Record and link the video walkthrough and prepare the public repository for grading.
 
 ## Demo

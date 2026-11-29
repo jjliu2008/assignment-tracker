@@ -13,7 +13,7 @@
 <g fill="#0f172a" font-family="Arial, sans-serif" font-size="17" text-anchor="middle">
 <text x="115" y="118">Terminal</text>
 <text x="415" y="104">Main</text><text x="415" y="131">Menu and validation</text>
-<text x="795" y="85">AssignmentTracker</text><text x="795" y="113">Assignment records</text><text x="795" y="141">Add / sort / complete</text>
+<text x="795" y="85">AssignmentTracker</text><text x="795" y="113">Add / complete records</text><text x="795" y="141">Upcoming / completed views</text>
 <text x="415" y="305">AssignmentStorage</text><text x="415" y="332">Validate / load / save</text>
 <text x="795" y="306">Local file</text><text x="795" y="333">data/assignments.properties</text>
 <text x="253" y="97" font-size="13">Input / output</text>

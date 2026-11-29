@@ -43,6 +43,13 @@ public class AssignmentTracker {
                 .sorted(Comparator.comparing(Assignment::dueDate).thenComparingInt(Assignment::id))
                 .toList();
     }
+    public List<Assignment> completed() {
+        return assignments.stream()
+                .filter(Assignment::completed)
+                .sorted(Comparator.comparing(Assignment::dueDate).thenComparingInt(Assignment::id))
+                .toList();
+    }
+
     public void complete(int id) {
         for (int index = 0; index < assignments.size(); index++) {
             Assignment assignment = assignments.get(index);

@@ -44,7 +44,8 @@ public class Main {
                     System.out.println("Goodbye!");
                     return;
                 }
-                default -> System.out.println("Invalid choice. Enter a number from 1 to 4.");
+                case "5" -> showAssignments(tracker.completed(), "No completed assignments.");
+                default -> System.out.println("Invalid choice. Enter a number from 1 to 5.");
             }
         }
     }
@@ -135,6 +136,7 @@ public class Main {
         System.out.println("2. View upcoming assignments");
         System.out.println("3. Mark assignment completed");
         System.out.println("4. Exit");
-        System.out.print("Choose an option (1-4): ");
+        System.out.println("5. View completed assignments");
+        System.out.print("Choose an option (1-5): ");
     }
 }

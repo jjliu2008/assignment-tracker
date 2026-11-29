@@ -91,3 +91,7 @@ All seven MVP milestones are implemented. The source follows the four components
 Changes are applied to a candidate tracker and saved before the active tracker is replaced, so failed writes leave the requested change unapplied. Saves use UTF-8 and a temporary sibling file, with atomic replacement when supported. Loading validates record fields and rejects invalid existing files before the menu opens. Run one process per save file.
 
 The dependency-free tests/TrackerTests.java checks domain behavior, storage, and the complete CLI workflow using temporary files. See the README for commands.
+
+## Schedule feature: completed-assignment history
+
+Implemented on feature/completed-history after the MVP. Menu option 5 displays completed assignments, sorted by due date and ID, using the same persisted completion status as the MVP. It does not record completion timestamps or modify stored assignments. Existing option 4 still exits. The regression checks cover both the original MVP workflow and history before and after restart.

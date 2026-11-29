@@ -24,7 +24,7 @@ public class Main {
             switch (choice) {
                 case "1" -> addAssignment(input, tracker);
                 case "2" -> showAssignments(tracker.upcoming(), "No upcoming assignments.");
-                case "3" -> System.out.println("Marking assignments completed is coming in milestone 5.");
+                case "3" -> completeAssignment(input, tracker);
                 case "4" -> {
                     System.out.println("Goodbye!");
                     return;
@@ -69,6 +69,20 @@ public class Main {
             String value = input.nextLine().trim();
             if (!value.isEmpty()) return value;
             System.out.println("This field cannot be blank.");
+        }
+    }
+
+    private static void completeAssignment(Scanner input, AssignmentTracker tracker) {
+        String value = readRequired(input, "Assignment ID: ");
+        if (value == null) return;
+        try {
+            int id = Integer.parseInt(value);
+            tracker.complete(id);
+            System.out.println("Completed assignment #" + id + ".");
+        } catch (NumberFormatException e) {
+            System.out.println("Enter a whole-number assignment ID.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
         }
     }
 

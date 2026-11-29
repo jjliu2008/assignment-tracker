@@ -18,4 +18,18 @@ public class AssignmentTracker {
                 .sorted(Comparator.comparing(Assignment::dueDate).thenComparingInt(Assignment::id))
                 .toList();
     }
+    public void complete(int id) {
+        for (int index = 0; index < assignments.size(); index++) {
+            Assignment assignment = assignments.get(index);
+            if (assignment.id() == id) {
+                if (assignment.completed()) {
+                    throw new IllegalArgumentException("Assignment #" + id + " is already completed.");
+                }
+                assignments.set(index, new Assignment(id, assignment.title(), assignment.className(),
+                        assignment.dueDate(), true));
+                return;
+            }
+        }
+        throw new IllegalArgumentException("No assignment with ID " + id + ".");
+    }
 }

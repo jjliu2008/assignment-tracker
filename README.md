@@ -12,7 +12,7 @@ I will build a Java command line assignment tracker that lets users add assignme
 
 ## Current progress
 
-Milestones 1 and 2 of the [chunked build plan](docs/design-doc.md#23-chunked-build-plan) are complete: the program compiles, prints a welcome message, and displays a repeating interactive menu. Assignment actions currently display placeholders; assignment tracking and file storage are planned and are not implemented yet.
+Milestones 1 through 3 are complete. Add assignments with a title, class, and valid due date; each receives a unique ID. Assignments currently exist only in memory and are lost on exit. Viewing and completion remain placeholders.
 
 ## How It Works
 
@@ -51,7 +51,7 @@ The repository is currently private, so cloning requires an account with access.
 Compile and run from the repository root. These commands work in PowerShell, macOS, and Linux terminals:
 
 ```text
-javac --release 17 -d out src/Main.java
+javac --release 17 -d out src/*.java
 java -cp out Main
 ```
 
@@ -87,7 +87,7 @@ Goodbye!
 - [x] Complete the project proposal, Eisenhower Matrix, tech stack, and chunked build plan.
 - [x] 1. Set up Java and verify the starter program.
 - [x] 2. Build the repeating command line menu and validate menu choices.
-- [ ] 3. Add assignments in memory with title, class, date validation, and unique IDs.
+- [x] 3. Add assignments in memory with title, class, date validation, and unique IDs.
 - [ ] 4. Display incomplete assignments in deadline order.
 - [ ] 5. Mark assignments as completed by ID.
 - [ ] 6. Save and restore assignments using a local properties file.

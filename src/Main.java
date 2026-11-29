@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Main {
@@ -5,11 +7,11 @@ public class Main {
         System.out.println("Welcome to Assignment Tracker!");
         System.out.println("Keep track of assignments and see what is due next.");
         try (Scanner input = new Scanner(System.in)) {
-            runMenu(input);
+            runMenu(input, new AssignmentTracker());
         }
     }
 
-    private static void runMenu(Scanner input) {
+    private static void runMenu(Scanner input, AssignmentTracker tracker) {
         while (true) {
             printMenu();
             if (!input.hasNextLine()) {
@@ -19,7 +21,7 @@ public class Main {
 
             String choice = input.nextLine().trim();
             switch (choice) {
-                case "1" -> System.out.println("Adding assignments is coming in milestone 3.");
+                case "1" -> addAssignment(input, tracker);
                 case "2" -> System.out.println("Viewing upcoming assignments is coming in milestone 4.");
                 case "3" -> System.out.println("Marking assignments completed is coming in milestone 5.");
                 case "4" -> {
@@ -28,6 +30,44 @@ public class Main {
                 }
                 default -> System.out.println("Invalid choice. Enter a number from 1 to 4.");
             }
+        }
+    }
+
+    private static void addAssignment(Scanner input, AssignmentTracker tracker) {
+        String title = readRequired(input, "Title: ");
+        if (title == null) return;
+        String className = readRequired(input, "Class: ");
+        if (className == null) return;
+        while (true) {
+            String value = readRequired(input, "Due date (YYYY-MM-DD): ");
+            if (value == null) return;
+            try {
+                if (!value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+                    throw new DateTimeParseException("Use YYYY-MM-DD", value, 0);
+                }
+                LocalDate dueDate = LocalDate.parse(value);
+                Assignment assignment = tracker.add(title, className, dueDate);
+                System.out.println("Added assignment #" + assignment.id() + ": " + assignment.title());
+                return;
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date. Enter a real date as YYYY-MM-DD.");
+            } catch (ArithmeticException e) {
+                System.out.println("No assignment IDs are available.");
+                return;
+            }
+        }
+    }
+
+    private static String readRequired(Scanner input, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            if (!input.hasNextLine()) {
+                System.out.println("\nInput ended; action cancelled.");
+                return null;
+            }
+            String value = input.nextLine().trim();
+            if (!value.isEmpty()) return value;
+            System.out.println("This field cannot be blank.");
         }
     }
 
